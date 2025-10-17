@@ -1,0 +1,129 @@
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e3c72 0%, #2575fc 40%, #16b1e0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glass-container {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 38px 28px 28px 28px;
+  max-width: 340px;
+  width: 95%;
+  margin: 30px 0;
+}
+
+h1 {
+  color: #fff;
+  letter-spacing: 1px;
+  text-align: center;
+  margin-bottom: 25px;
+  font-family: 'Poppins',sans-serif;
+}
+
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+input[type="text"] {
+  flex: 1;
+  border-radius: 12px;
+  border: none;
+  padding: 12px 16px;
+  font-size: 15px;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(100,125,255,0.07);
+}
+
+#addTaskBtn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.1s;
+  outline: none;
+}
+#addTaskBtn:hover { transform: scale(1.08); }
+
+#taskList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list-item {
+  background: rgba(255,255,255,0.72);
+  border-radius: 13px;
+  padding: 11px 16px 11px 9px;
+  margin-bottom: 10px;
+  font-family: 'Poppins',sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  animation: slideIn 0.32s;
+}
+
+@keyframes slideIn {
+  from {opacity: 0; transform: translateY(30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.task-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.complete-icon {
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background 0.15s;
+}
+.complete-icon:hover { background: #eaf5ff; }
+
+.task-text[contenteditable]:focus {
+  outline: 1.5px solid #2575fc;
+  background: #eaf5ff;
+}
+
+.completed .task-text {
+  text-decoration: line-through;
+  opacity: 0.6;
+  color: #6a6a8c;
+}
+
+.actions {
+  display: flex;
+  gap: 7px;
+}
+
+.action-btn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 3px 5px;
+  transition: background 0.14s;
+  font-size: 17px;
+}
+
+.action-btn:hover {
+  background: #f5f5fc;
+}
+
+/* Responsif mobile */
+@media (max-width: 480px) {
+  .glass-container { padding: 22px 3vw; }
+  .list-item { padding: 8px 7px; }
+  h1 { font-size: 21px;}
+}
